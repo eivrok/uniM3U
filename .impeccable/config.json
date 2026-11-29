@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "renderer/style.css"
+        ],
+        "createdAt": "2026-11-29T12:30:51.585Z",
+        "reason": "Claude triage: 3px left border on .channel-item is the active-row marker in the channel list (transparent until .active), not a card accent; predates this session (b0d22bc)"
+      }
+    ]
+  }
+}

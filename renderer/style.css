@@ -453,6 +453,12 @@ input:focus-visible,
   -webkit-app-region: drag;
 }
 
+/* No window to move while fullscreen, and a drag region swallows mouse events:
+   without this the top strip would ignore double-click-to-exit. */
+#player-area:fullscreen #player-drag {
+  display: none;
+}
+
 #video-player {
   width: 100%;
   height: 100%;

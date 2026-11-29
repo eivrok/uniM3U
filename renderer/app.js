@@ -6,6 +6,7 @@ import { formatDownloadProgress, normalizeTimeFormat, formatClockTime, formatClo
 import { loadEPG, getProgramsForChannel, getCurrentProgram, getNextProgram, getProgramsStartingWithin } from './epg.js';
 import { Player } from './player.js';
 import { clampIdleSeconds, formatIdleLabel, decideChrome } from './idle.js';
+import { shouldExitFullscreenOnDblclick } from './fullscreen.js';
 import { parseChannelLabel } from './channel-label.js';
 import { searchChannels } from './search.js';
 import { createSearchOverlay } from './search-overlay.js';
@@ -188,6 +189,15 @@ pcVolume.addEventListener('input', () => {
 
 document.addEventListener('fullscreenchange', () => {
   pcFullscreen.classList.toggle('active', Boolean(document.fullscreenElement));
+});
+
+playerArea.addEventListener('dblclick', (e) => {
+  const exit = shouldExitFullscreenOnDblclick({
+    isFullscreen: Boolean(document.fullscreenElement),
+    onControls: Boolean(e.target.closest('#player-controls')),
+    onSearch: Boolean(e.target.closest('#search-overlay')),
+  });
+  if (exit) toggleFullscreen();
 });
 
 // --- Seek bar ---
