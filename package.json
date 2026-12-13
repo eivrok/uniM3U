@@ -27,7 +27,7 @@
   "dependencies": {
     "electron-store": "^8.2.0",
     "electron-updater": "^6.8.11",
-    "hls.js": "^1.7.4",
+    "hls.js": "^1.7.5",
     "mpegts.js": "^1.8.2"
   },
   "build": {
