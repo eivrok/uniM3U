@@ -7,7 +7,7 @@ import { loadEPG, getProgramsForChannel, getCurrentProgram, getNextProgram, getP
 import { Player } from './player.js';
 import { clampIdleSeconds, formatIdleLabel, decideChrome } from './idle.js';
 import { shouldToggleFullscreenOnDblclick } from './fullscreen.js';
-import { shouldAdjustVolumeOnWheel, wheelSteps, stepVolume } from './wheel-volume.js';
+import { shouldAdjustVolumeOnWheel, wheelSteps, stepVolume, formatVolumePercent } from './wheel-volume.js';
 import { parseChannelLabel } from './channel-label.js';
 import { searchChannels } from './search.js';
 import { createSearchOverlay } from './search-overlay.js';
@@ -145,6 +145,7 @@ const playerControls = document.getElementById('player-controls');
 const pcPlay = document.getElementById('pc-play');
 const pcMute = document.getElementById('pc-mute');
 const pcVolume = document.getElementById('pc-volume-slider');
+const pcVolumeLabel = document.getElementById('pc-volume-label');
 const pcProgramme = document.getElementById('pc-programme');
 const pcClock = document.getElementById('pc-clock');
 const pcFullscreen = document.getElementById('pc-fullscreen');
@@ -177,6 +178,7 @@ videoEl.addEventListener('pause', () => pcPlay.classList.remove('playing'));
 videoEl.addEventListener('volumechange', () => {
   pcMute.classList.toggle('muted', videoEl.muted || videoEl.volume === 0);
   pcVolume.value = String(videoEl.muted ? 0 : videoEl.volume);
+  pcVolumeLabel.textContent = formatVolumePercent({ volume: videoEl.volume, muted: videoEl.muted });
 });
 
 pcPlay.addEventListener('click', togglePlay);

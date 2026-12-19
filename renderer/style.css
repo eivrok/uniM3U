@@ -541,6 +541,23 @@ input:focus-visible,
 .pc-volume.adjusting .pc-slider,
 .pc-slider:focus-visible { width: 80px; opacity: 1; margin-left: 8px; }
 
+/* Opens with the slider. Fixed width so the bar does not shift as the number
+   goes from one digit to three. */
+.pc-volume-label {
+  width: 0;
+  opacity: 0;
+  margin-left: 0;
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--text2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: width var(--t-fast), opacity var(--t-fast), margin var(--t-fast);
+}
+.pc-volume:hover .pc-volume-label,
+.pc-volume.adjusting .pc-volume-label,
+.pc-volume:has(.pc-slider:focus-visible) .pc-volume-label { width: 4.5ch; opacity: 1; margin-left: 8px; }
+
 .pc-slider::-webkit-slider-thumb {
   appearance: none;
   width: 12px;

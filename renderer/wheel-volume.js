@@ -48,3 +48,11 @@ export function stepVolume({ volume, muted }, steps) {
   const next = Math.min(1, Math.max(0, Math.round((start + steps * VOLUME_STEP) * 100) / 100));
   return { volume: next, muted: next === 0 };
 }
+
+/**
+ * Text for the label beside the volume slider. Muted reads 0%, the same as the
+ * slider shows; the mute icon already says why.
+ */
+export function formatVolumePercent({ volume, muted }) {
+  return `${muted ? 0 : Math.round(volume * 100)}%`;
+}

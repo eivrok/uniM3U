@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { shouldAdjustVolumeOnWheel, wheelSteps, stepVolume, VOLUME_STEP } from './wheel-volume.js';
+import { shouldAdjustVolumeOnWheel, wheelSteps, stepVolume, formatVolumePercent, VOLUME_STEP } from './wheel-volume.js';
 
 describe('shouldAdjustVolumeOnWheel', () => {
   it('adjusts when the wheel turns over the picture', () => {
@@ -98,5 +98,23 @@ describe('stepVolume', () => {
     let v = { volume: 0, muted: false };
     for (let i = 0; i < 7; i++) v = stepVolume(v, 1);
     expect(v.volume).toBe(0.35);
+  });
+});
+
+describe('formatVolumePercent', () => {
+  it('shows the volume as a whole percentage', () => {
+    expect(formatVolumePercent({ volume: 0.55, muted: false })).toBe('55%');
+  });
+
+  it('shows full volume as 100%', () => {
+    expect(formatVolumePercent({ volume: 1, muted: false })).toBe('100%');
+  });
+
+  it('shows 0% while muted, matching the slider', () => {
+    expect(formatVolumePercent({ volume: 0.6, muted: true })).toBe('0%');
+  });
+
+  it('rounds a volume set by dragging the slider', () => {
+    expect(formatVolumePercent({ volume: 0.567, muted: false })).toBe('57%');
   });
 });
