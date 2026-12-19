@@ -178,6 +178,7 @@ videoEl.addEventListener('pause', () => pcPlay.classList.remove('playing'));
 videoEl.addEventListener('volumechange', () => {
   pcMute.classList.toggle('muted', videoEl.muted || videoEl.volume === 0);
   pcVolume.value = String(videoEl.muted ? 0 : videoEl.volume);
+  pcVolume.style.setProperty('--fill', `${Number(pcVolume.value) * 100}%`);
   pcVolumeLabel.textContent = formatVolumePercent({ volume: videoEl.volume, muted: videoEl.muted });
 });
 

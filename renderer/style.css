@@ -531,7 +531,12 @@ input:focus-visible,
   height: 4px;
   margin-left: 0;
   appearance: none;
-  background: rgba(255, 255, 255, 0.25);
+  /* White up to the thumb, grey after it. Chromium has no fill pseudo-element
+     for range inputs, so app.js sets --fill from the volume. The thumb is wider
+     than the gap between its centre and the fill edge, so it hides the seam. */
+  background: linear-gradient(to right,
+    #fff var(--fill, 100%),
+    rgba(255, 255, 255, 0.25) var(--fill, 100%));
   border-radius: var(--radius-pill);
   cursor: pointer;
   outline: none;
