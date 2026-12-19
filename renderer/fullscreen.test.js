@@ -1,20 +1,16 @@
 import { describe, it, expect } from 'vitest';
-import { shouldExitFullscreenOnDblclick } from './fullscreen.js';
+import { shouldToggleFullscreenOnDblclick } from './fullscreen.js';
 
-describe('shouldExitFullscreenOnDblclick', () => {
-  it('exits when fullscreen and the double-click lands on the picture', () => {
-    expect(shouldExitFullscreenOnDblclick({ isFullscreen: true, onControls: false, onSearch: false })).toBe(true);
-  });
-
-  it('does nothing when not fullscreen', () => {
-    expect(shouldExitFullscreenOnDblclick({ isFullscreen: false, onControls: false, onSearch: false })).toBe(false);
+describe('shouldToggleFullscreenOnDblclick', () => {
+  it('toggles when the double-click lands on the picture', () => {
+    expect(shouldToggleFullscreenOnDblclick({ onPicture: true, onControls: false })).toBe(true);
   });
 
   it('ignores double-clicks on the transport bar', () => {
-    expect(shouldExitFullscreenOnDblclick({ isFullscreen: true, onControls: true, onSearch: false })).toBe(false);
+    expect(shouldToggleFullscreenOnDblclick({ onPicture: true, onControls: true })).toBe(false);
   });
 
-  it('ignores double-clicks inside the search overlay', () => {
-    expect(shouldExitFullscreenOnDblclick({ isFullscreen: true, onControls: false, onSearch: true })).toBe(false);
+  it('ignores double-clicks outside the picture, such as the EPG bar or search overlay', () => {
+    expect(shouldToggleFullscreenOnDblclick({ onPicture: false, onControls: false })).toBe(false);
   });
 });
