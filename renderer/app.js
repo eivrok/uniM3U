@@ -7,6 +7,7 @@ import { loadEPG, getProgramsForChannel, getCurrentProgram, getNextProgram, getP
 import { Player } from './player.js';
 import { clampIdleSeconds, formatIdleLabel, decideChrome } from './idle.js';
 import { shouldToggleFullscreenOnDblclick } from './fullscreen.js';
+import { shouldAdjustVolumeOnWheel, wheelSteps, stepVolume } from './wheel-volume.js';
 import { parseChannelLabel } from './channel-label.js';
 import { searchChannels } from './search.js';
 import { createSearchOverlay } from './search-overlay.js';
@@ -198,6 +199,34 @@ playerArea.addEventListener('dblclick', (e) => {
   });
   if (toggle) toggleFullscreen();
 });
+
+// Wheel over the picture changes the volume. Setting videoEl.volume is enough:
+// the volumechange listener above keeps the slider and mute icon in step.
+let wheelAccumulated = 0;
+let wheelSliderTimer = null;
+// How long the volume slider stays open after the last wheel step.
+const WHEEL_SLIDER_MS = 1500;
+const pcVolumeGroup = document.getElementById('pc-volume');
+playerArea.addEventListener('wheel', (e) => {
+  const adjust = shouldAdjustVolumeOnWheel({
+    onPicture: Boolean(e.target.closest('#player-wrapper')),
+    ctrlKey: e.ctrlKey,
+  });
+  if (!adjust) return;
+  e.preventDefault();
+  const { steps, accumulated } = wheelSteps(wheelAccumulated, e.deltaY, e.deltaMode);
+  wheelAccumulated = accumulated;
+  if (steps === 0) return;
+  const next = stepVolume({ volume: videoEl.volume, muted: videoEl.muted }, steps);
+  videoEl.volume = next.volume;
+  videoEl.muted = next.muted;
+  // Bring the transport bar back and open the slider, which otherwise opens
+  // only on hover, so the viewer can see what changed.
+  revealChrome();
+  pcVolumeGroup.classList.add('adjusting');
+  clearTimeout(wheelSliderTimer);
+  wheelSliderTimer = setTimeout(() => pcVolumeGroup.classList.remove('adjusting'), WHEEL_SLIDER_MS);
+}, { passive: false });
 
 // --- Seek bar ---
 // Only for something with a length. Position is tracked in thousandths of the

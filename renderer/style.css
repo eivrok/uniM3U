@@ -538,6 +538,7 @@ input:focus-visible,
   transition: width var(--t-fast), opacity var(--t-fast), margin var(--t-fast);
 }
 .pc-volume:hover .pc-slider,
+.pc-volume.adjusting .pc-slider,
 .pc-slider:focus-visible { width: 80px; opacity: 1; margin-left: 8px; }
 
 .pc-slider::-webkit-slider-thumb {
