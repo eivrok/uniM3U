@@ -20,7 +20,7 @@
     "test:watch": "vitest"
   },
   "devDependencies": {
-    "electron": "^44.11.6",
+    "electron": "^44.13.2",
     "electron-builder": "^26.18.0",
     "vitest": "^5.1.2"
   },
