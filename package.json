@@ -30,6 +30,11 @@
     "hls.js": "^1.7.5",
     "mpegts.js": "^1.8.2"
   },
+  "overrides": {
+    "electron-updater": {
+      "semver": "^7.8.6"
+    }
+  },
   "build": {
     "appId": "com.eivind.unim3u",
     "productName": "UniM3U",
